@@ -1,5 +1,64 @@
 #fullscreen, bold, italic, underline, strikeThrough, subscript, superscript, fontFamily, fontSize, |, color, emoticons, inlineStyle, paragraphStyle, |, paragraphFormat, align, formatOL, formatUL, outdent, indent, quote, insertHR, -, insertLink, insertImage, insertVideo, insertAudio, insertFile, insertTable, undo, redo, clearFormatting, selectAll, html
 
+management-lead-hero:
+  name: Verwaltungsanfragen Hero
+  description: Einstieg für WEG- und Mietverwaltung
+  icon: icon-home
+  fields:
+    eyebrow:
+      label: Eyebrow
+      type: text
+      default: Deutschlandweites Verwalternetzwerk
+    headline:
+      label: Überschrift
+      type: text
+      default: Hausverwaltung gesucht? Wir finden die passende Lösung.
+    intro:
+      label: Einleitung
+      type: text
+      default: Für Wohnungseigentümergemeinschaften und Vermieter – mit erfahrenen Immobilienprofis, persönlicher Betreuung und digitaler Unterstützung.
+    weg_title:
+      label: WEG-Kartentitel
+      type: text
+      default: WEG-Verwaltung
+    weg_description:
+      label: WEG-Kartenbeschreibung
+      type: text
+      default: Eine zuverlässige Verwaltung für Ihre Eigentümergemeinschaft finden.
+    weg_cta:
+      label: WEG-CTA
+      type: text
+      default: Kostenlos Verwaltung anfragen
+    rental_title:
+      label: Miet-Kartentitel
+      type: text
+      default: Mietverwaltung
+    rental_description:
+      label: Miet-Kartenbeschreibung
+      type: text
+      default: Professionelle Betreuung für Ihre vermietete Immobilie anfragen.
+    rental_cta:
+      label: Miet-CTA
+      type: text
+      default: Kostenlos Verwaltung anfragen
+    trust_1:
+      label: Vertrauenselement 1
+      type: text
+      default: Unverbindliche Anfrage
+    trust_2:
+      label: Vertrauenselement 2
+      type: text
+      default: Bundesweites Netzwerk
+    trust_3:
+      label: Vertrauenselement 3
+      type: text
+      default: Persönliche Rückmeldung
+    bg_image:
+      label: Hintergrundbild
+      type: mediafinder
+      mode: image
+      default: '/häuser gebäude/apartment-architecture-balcony-259950.jpg'
+
 paralaxer:
   name: Paralax Banner + opt Video
   description: 'Paralax Banner mit optionalem Youtoube Video'

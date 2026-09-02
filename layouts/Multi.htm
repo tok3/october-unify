@@ -6,6 +6,8 @@ description = "Multirow"
 useContent = 0
 default = 1
 
+[managementLeadFunnel]
+
 [cookieConsent]
 message = "This website uses cookies to ensure you get the best experience on our website."
 dismiss = "Got it!"
@@ -30,10 +32,14 @@ security = "all"
 
 
 {% partial 'site/header_default' %}
+{% component 'managementLeadFunnel' %}
     <!-- End Header -->
 
     {% for chunk in chunks %}
           {% filter parseSnippets %}   {# Plugin Richeditor Snippets#}
+        {% if chunk._group == "management-lead-hero" %}
+            {% partial 'chunks/management-lead-hero' chunk=chunk %}
+        {% endif %}
         {# Paralax #}
         {% if chunk._group == "paralaxer" %}
             {% partial 'chunks/paralaxer-video' chunk=chunk %}
