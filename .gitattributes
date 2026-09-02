@@ -1,0 +1,2 @@
+# Preserve the imported legacy privacy notice byte-for-byte, including its CRLF lines.
+content/static-pages/datenschutz.htm -text whitespace=-cr-at-eol
