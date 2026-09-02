@@ -1,7 +1,7 @@
 <style>
     .management-lead-hero {
         --management-lead-blue: #21516a;
-        --management-lead-orange: #ec6f00;
+        --management-lead-orange: #a94700;
         --management-lead-green: #2f7d32;
         position: relative;
         overflow: hidden;
@@ -78,7 +78,11 @@
         cursor: pointer;
     }
     .management-lead-card--rental button { background: var(--management-lead-orange); }
-    .management-lead-card button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .management-lead-card button:focus-visible {
+        outline: 3px solid #0b222d;
+        outline-offset: 3px;
+        box-shadow: 0 0 0 2px #fff;
+    }
 
     .management-lead-hero__trust {
         display: flex;
