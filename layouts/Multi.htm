@@ -22,6 +22,27 @@ security = "all"
 
 {% partial 'site/head_default' %}
 
+<style>
+    .flex-article-container {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .content-area {
+        flex: 1;
+    }
+
+    .button-area {
+        flex-shrink: 0;
+        flex-grow: 0;
+    }
+
+    .ct1 span,
+    .ct2 span {
+        line-height: 1.6em;
+    }
+</style>
 
 <body>
 
