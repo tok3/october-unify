@@ -330,7 +330,7 @@ Allow: /
 Sitemap: https://www.hausverw.de/sitemap.xml
 ```
 
-The test must also assert `contentType = "text/plain"`, `url = "/robots.txt"`, and `is_hidden = 1` in the robots page front matter.
+The test must also assert `url = "/robots.txt"`, `is_hidden = 0`, and an explicit `Response::make()` with the `text/plain; charset=UTF-8` header. In this Winter CMS version, `is_hidden = 1` blocks anonymous frontend access, while an unrecognized `contentType` front-matter key is ignored and leaves the response as `text/html`.
 
 - [ ] **Step 2: Run focused PHPUnit and confirm failure**
 
@@ -358,8 +358,16 @@ Create `pages/robots.htm`:
 title = "Robots"
 url = "/robots.txt"
 layout = ""
-is_hidden = 1
-contentType = "text/plain"
+is_hidden = 0
+==
+function onStart()
+{
+    return Response::make(
+        "User-agent: *\nAllow: /\nSitemap: https://www.hausverw.de/sitemap.xml\n",
+        200,
+        ['Content-Type' => 'text/plain; charset=UTF-8']
+    );
+}
 ==
 User-agent: *
 Allow: /
