@@ -17,7 +17,9 @@ theme = "light-bottom"
 
 [session]
 security = "all"
+
 ==
+
 {% partial 'site/head_default' %}
 
 
@@ -39,6 +41,9 @@ security = "all"
           {% filter parseSnippets %}   {# Plugin Richeditor Snippets#}
         {% if chunk._group == "management-lead-hero" %}
             {% partial 'chunks/management-lead-hero' chunk=chunk %}
+        {% endif %}
+        {% if chunk._group == "management-lead-explainer" %}
+            {% partial 'chunks/management-lead-explainer' chunk=chunk %}
         {% endif %}
         {# Paralax #}
         {% if chunk._group == "paralaxer" %}

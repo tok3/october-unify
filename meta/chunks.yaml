@@ -59,6 +59,68 @@ management-lead-hero:
       mode: image
       default: '/häuser gebäude/apartment-architecture-balcony-259950.jpg'
 
+management-lead-explainer:
+  name: Verwaltungsanfrage – Ablauf
+  description: Erklärt Ablauf und Vorteile unter dem Anfrage-Hero
+  icon: icon-list-ol
+  fields:
+    headline:
+      label: Überschrift
+      type: text
+      default: So finden Sie die passende Hausverwaltung
+    intro:
+      label: Einleitung
+      type: textarea
+      size: small
+      default: Sie suchen eine neue Verwaltung für Ihre WEG oder Ihre vermietete Immobilie? Über hausverw.de stellen Sie Ihre Anfrage kostenlos und unverbindlich. Wir prüfen, welche Lösung aus unserem deutschlandweiten Netzwerk zu Ihrem Objekt passt, und melden uns persönlich bei Ihnen.
+    step_1_title:
+      label: Schritt 1 – Titel
+      type: text
+      default: Anfrage beschreiben
+    step_1_text:
+      label: Schritt 1 – Text
+      type: textarea
+      size: small
+      default: Beantworten Sie einige kurze Fragen zu Ihrer Immobilie und Ihrem Anliegen.
+    step_2_title:
+      label: Schritt 2 – Titel
+      type: text
+      default: Passende Lösung prüfen
+    step_2_text:
+      label: Schritt 2 – Text
+      type: textarea
+      size: small
+      default: Wir gleichen Ihre Angaben mit unserem Netzwerk und den verfügbaren Möglichkeiten ab.
+    step_3_title:
+      label: Schritt 3 – Titel
+      type: text
+      default: Rückmeldung erhalten
+    step_3_text:
+      label: Schritt 3 – Text
+      type: textarea
+      size: small
+      default: Wir melden uns persönlich und besprechen mit Ihnen die möglichen nächsten Schritte.
+    benefit_1:
+      label: Vorteil 1
+      type: text
+      default: WEG- und Mietverwaltung
+    benefit_2:
+      label: Vorteil 2
+      type: text
+      default: Deutschlandweites Verwalternetzwerk
+    benefit_3:
+      label: Vorteil 3
+      type: text
+      default: Persönliche Rückmeldung und digitale Unterstützung
+    weg_cta:
+      label: CTA WEG-Verwaltung
+      type: text
+      default: WEG-Verwaltung anfragen
+    rental_cta:
+      label: CTA Mietverwaltung
+      type: text
+      default: Mietverwaltung anfragen
+
 paralaxer:
   name: Paralax Banner + opt Video
   description: 'Paralax Banner mit optionalem Youtoube Video'
@@ -646,7 +708,45 @@ cta-2-centered:
       type: mediafinder
       mode: image
       span: right
-
+    font_color:
+      label: 'Schriftfarbe'
+      comment: 'Vorsicht Augenkrebs! '
+      type: colorpicker
+      availableColors: [ '#fffff','#fafafa', '#00a0df','#000000','#bbb','#999','#f0ad4e' ]
+      size: small
+      span: left
+    btn_style:
+        label: 'Button Style'
+        type: dropdown
+        options:
+            u-btn-primary: Primary (blue)
+            u-btn-white: White
+        default: u-btn-primary
+        cssClass: 'col-sm-3'
+        span: storm
+    spaceTB:
+        label: 'Abstand Unten'
+        comment: ''
+        type: dropdown
+        options:
+            0: 0
+            10: 10
+            20: 20
+            30: 30
+            40: 40
+            50: 50
+            60: 60
+            70: 70
+            80: 80
+            90: 90
+            100: 100
+            110: 110
+            120: 120
+            130: 130
+            140: 140
+        default: 50
+        cssClass: 'col-sm-3'
+        span: storm
 
 #-------------------------
 
@@ -691,6 +791,8 @@ textcontent:
       label: 'Abstand oben'
       type: dropdown
       options:
+        g-mt--10: -10
+        g-mt-5: 5
         g-mt-10: 10
         g-mt-15: 15
         g-mt-20: 20
@@ -705,6 +807,8 @@ textcontent:
       label: 'Abstand unten'
       type: dropdown
       options:
+        g-mt--10: -10
+        g-mt-5: 5
         g-mb-10: 10
         g-mb-15: 15
         g-mb-20: 20
@@ -804,56 +908,66 @@ latest-topics:
   description: Beliebig viele Items mit Text und Bild, einer Überschrift und Beschreibung (z.B. für Projekte, Themen usw)
   icon: icon-plus-square-o
   fields:
-    chunk_description:
-      type: section
-      label: Topics
-      comment: Beliebig viele Items mit Text und Bild, einer Überschrift und Beschreibung (z.B. für Projekte, Themen usw)
-    header_style:
-      label: Überschrift und Text Zentriert
-      type: checkbox
-      comment: aus = links ausgerichtet
-      default: true
-    text_on_image:
-      label: Text auf Bild
-      type: checkbox
-      comment: Bild ist dann Pflicht !
-      default: false
-    title:
-      label: 'Überschrift'
-      type: text
-      size: small
-      span: full
-    teaser:
-      label: 'Text'
-      type: textarea
-      size: small
-      span: full
-    items:
-      type: repeater
-      prompt: Eintrag hinzufügen
-      form:
-        fields:
-          heading:
-            label: Überschrift
-            type: text
-          description:
-            label: 'Text'
-            type: textarea
-            size: small
-          image:
-            label: 'Bild'
-            commentAbove: 'Optional'
-            type: mediafinder
-            mode: image
-            span: left
-            imageWidth: 420
-          action_btn_txt:
-            label: 'Action Button Text'
-            commentAbove: 'Optional, wenn nicht gesetzt kein Button'
-            type: text
-            span: left
-          action_btn_target:
-            label: 'Action Button Target URL'
-            commentAbove: 'Optional'
-            type: text
-            span: right
+      chunk_description:
+        type: section
+        label: Topics
+        comment: Beliebig viele Items mit Text und Bild, einer Überschrift und Beschreibung (z.B. für Projekte, Themen usw)
+      header_style:
+        label: Überschrift und Text Zentriert
+        type: checkbox
+        comment: aus = links ausgerichtet
+        default: true
+      text_on_image:
+        label: Text auf Bild
+        type: checkbox
+        comment: Bild ist dann Pflicht !
+        default: false
+      title:
+        label: 'Überschrift'
+        type: text
+        size: small
+        span: full
+      teaser:
+        label: 'Text'
+        type: textarea
+        size: small
+        span: full
+      items:
+        type: repeater
+        prompt: Eintrag hinzufügen
+        form:
+          fields:
+              heading:
+                label: Überschrift
+                type: text
+              description:
+                label: 'Text'
+                type: textarea
+                size: small
+              image:
+                label: 'Bild'
+                commentAbove: 'Optional'
+                type: mediafinder
+                mode: image
+                span: left
+                imageWidth: 420
+              action_btn_txt:
+                label: 'Action Button Text'
+                commentAbove: 'Optional, wenn nicht gesetzt kein Button'
+                type: text
+                span: left
+              action_btn_target:
+                label: 'Action Button Target URL'
+                commentAbove: 'Optional'
+                type: text
+                span: right
+              action_btn_2_txt:
+                label: '2. Action Button Text'
+                commentAbove: 'Optional, wenn nicht gesetzt kein zweiter Button'
+                type: text
+                span: left
+              action_btn_2_target:
+                label: '2. Action Button Target URL'
+                commentAbove: 'Optional'
+                type: text
+                span: right

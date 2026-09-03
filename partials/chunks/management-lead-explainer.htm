@@ -1,0 +1,170 @@
+<style>
+    .management-lead-explainer {
+        --management-lead-blue: #21516a;
+        --management-lead-orange: #a94700;
+        --management-lead-ink: #18241f;
+        background: #fff;
+        color: var(--management-lead-ink);
+    }
+
+    .management-lead-explainer__inner {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: clamp(56px, 7vw, 88px) 0;
+    }
+
+    .management-lead-explainer h2 {
+        max-width: 760px;
+        margin: 0 auto 16px;
+        color: var(--management-lead-blue);
+        font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+        font-weight: 700;
+        line-height: 1.15;
+        text-align: center;
+    }
+
+    .management-lead-explainer__intro {
+        max-width: 830px;
+        margin: 0 auto 40px;
+        color: #52605a;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        text-align: center;
+    }
+
+    .management-lead-explainer__steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin: 0;
+        padding: 0;
+        counter-reset: management-lead-step;
+        list-style: none;
+    }
+
+    .management-lead-explainer__steps li {
+        position: relative;
+        min-width: 0;
+        padding: 30px 24px 24px;
+        border: 1px solid #dce4e0;
+        border-radius: 14px;
+        background: #f8faf9;
+        counter-increment: management-lead-step;
+    }
+
+    .management-lead-explainer__steps li::before {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        margin: 0 0 20px;
+        border-radius: 50%;
+        background: var(--management-lead-blue);
+        color: #fff;
+        content: counter(management-lead-step);
+        font-size: 1.05rem;
+        font-weight: 700;
+        place-items: center;
+    }
+
+    .management-lead-explainer__steps strong,
+    .management-lead-explainer__steps span {
+        display: block;
+    }
+
+    .management-lead-explainer__steps strong {
+        margin-bottom: 8px;
+        color: var(--management-lead-ink);
+        font-size: 1.08rem;
+    }
+
+    .management-lead-explainer__steps span {
+        color: #52605a;
+        line-height: 1.55;
+    }
+
+    .management-lead-explainer__benefits {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 28px;
+        margin: 30px 0;
+        padding: 0;
+        color: #33443c;
+        font-weight: 600;
+        list-style: none;
+    }
+
+    .management-lead-explainer__benefits li::before {
+        margin-right: 7px;
+        color: #2f7d32;
+        content: '✓';
+        font-weight: 800;
+    }
+
+    .management-lead-explainer__actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        max-width: 720px;
+        margin: 0 auto;
+    }
+
+    .management-lead-explainer__actions button {
+        min-height: 48px;
+        padding: 12px 18px;
+        border: 0;
+        border-radius: 7px;
+        background: var(--management-lead-blue);
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .management-lead-explainer__actions button:last-child {
+        background: var(--management-lead-orange);
+    }
+
+    .management-lead-explainer__actions button:focus-visible {
+        outline: 3px solid #0b222d;
+        outline-offset: 3px;
+        box-shadow: 0 0 0 2px #fff;
+    }
+
+    @media (max-width: 767.98px) {
+        .management-lead-explainer__steps,
+        .management-lead-explainer__actions {
+            grid-template-columns: 1fr;
+        }
+
+        .management-lead-explainer__intro {
+            margin-bottom: 30px;
+        }
+
+        .management-lead-explainer__benefits {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+</style>
+
+<section class="management-lead-explainer" aria-labelledby="management-lead-explainer-title">
+    <div class="management-lead-explainer__inner">
+        <h2 id="management-lead-explainer-title">{{ chunk.headline|e }}</h2>
+        <p class="management-lead-explainer__intro">{{ chunk.intro|e }}</p>
+        <ol class="management-lead-explainer__steps">
+            <li><strong>{{ chunk.step_1_title|e }}</strong><span>{{ chunk.step_1_text|e }}</span></li>
+            <li><strong>{{ chunk.step_2_title|e }}</strong><span>{{ chunk.step_2_text|e }}</span></li>
+            <li><strong>{{ chunk.step_3_title|e }}</strong><span>{{ chunk.step_3_text|e }}</span></li>
+        </ol>
+        <ul class="management-lead-explainer__benefits" aria-label="Vorteile">
+            <li>{{ chunk.benefit_1|e }}</li>
+            <li>{{ chunk.benefit_2|e }}</li>
+            <li>{{ chunk.benefit_3|e }}</li>
+        </ul>
+        <div class="management-lead-explainer__actions">
+            <button type="button" data-management-lead-open="weg">{{ chunk.weg_cta|e }}</button>
+            <button type="button" data-management-lead-open="rental">{{ chunk.rental_cta|e }}</button>
+        </div>
+    </div>
+</section>
