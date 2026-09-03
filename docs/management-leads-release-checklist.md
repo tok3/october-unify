@@ -33,13 +33,13 @@ Danach im Winter-Backend:
 - [ ] In den Plugin-Einstellungen Empfängeradresse, Absenderadresse und Absendername konfigurieren.
 - [ ] Die Berechtigung `camindu.managementleads.manage_leads` ausschließlich den zuständigen Backend-Rollen erteilen.
 - [ ] Den System-Cron für das minütliche Ausführen von `php artisan schedule:run` prüfen.
-- [ ] Den Baustein `management-lead-hero` auf der Startseite oberhalb des unveränderten Seminar-Heros aktivieren.
+- [ ] Die Bausteine `management-lead-hero` und `management-lead-explainer` auf der Startseite oberhalb der unveränderten Schulungsinhalte aktivieren.
 
 ## 4. Manuelle Browser-Abnahme
 
 Jeden Punkt in Chrome, Firefox und Safari bei 320 px, 768 px und Desktop-Breite abnehmen und das Ergebnis je Browser/Breite dokumentieren:
 
-- [ ] Der Verwaltungs-Hero steht direkt unter der Navigation; der bisherige Seminar-Hero folgt unmittelbar darunter und ist inhaltlich unverändert.
+- [ ] Der Verwaltungs-Hero steht direkt unter der Navigation; danach folgt der verschiebbare Ablauf-Baustein und anschließend bleiben die bisherigen Schulungsinhalte in ihrer Reihenfolge erhalten.
 - [ ] Eine WEG- und eine Mietverwaltungsanfrage vollständig absenden; Datenbankeintrag, E-Mail, Backendansicht und anonyme Events prüfen.
 - [ ] Alle fünf „Andere“-Felder ein- und ausblenden; Freitext beim Zurückgehen und beim erneuten Auswählen erhalten.
 - [ ] Vor und Zurück, Auto-Advance bei Auswahl, Inline-Fehler, optionale Telefonnummer und die Pflichtzustimmung prüfen.
@@ -56,7 +56,7 @@ Jeden Punkt in Chrome, Firefox und Safari bei 320 px, 768 px und Desktop-Breite 
 - [ ] Ein verifiziertes Produktionsdatenbank-Backup außerhalb des Webroots erstellen.
 - [ ] Nach der Produktionsmigration je eine WEG- und Mietverwaltungsanfrage als Smoke-Test senden und anschließend Datenbankeintrag, Mailzustellung, Backenddetail und Analytics-Payload prüfen.
 
-Bei einem Rollback ausschließlich den CMS-Baustein `management-lead-hero` deaktivieren oder entfernen. Das Plugin und bereits gespeicherte Leads bleiben installiert. Anschließend prüfen, dass die bestehende Startseite wieder ohne den neuen Hero geladen wird und die Backenddaten weiterhin zugänglich sind.
+Bei einem Rollback die CMS-Bausteine `management-lead-hero` und `management-lead-explainer` deaktivieren oder entfernen. Das Plugin und bereits gespeicherte Leads bleiben installiert. Anschließend prüfen, dass die bestehende Startseite wieder ohne die beiden neuen Bereiche geladen wird und die Backenddaten weiterhin zugänglich sind.
 
 ## 6. Freigabeprotokoll
 
@@ -66,3 +66,24 @@ Bei einem Rollback ausschließlich den CMS-Baustein `management-lead-hero` deakt
 - Fachliche Freigabe (Name, Datum): ____________________
 - Browser-Abnahme dokumentiert unter: ____________________
 - Rollback-Verantwortung: ____________________
+
+## 7. Lokale Release-Evidenz vom 3. September 2026
+
+Geprüfter lokaler Stand: `http://localhost:8004/`
+
+- Theme-Commits für diesen Ausbau: `2cc9762`, `9e9ad31`, `30f22ee`
+- Plugin-Testcommits für diesen Ausbau: `e95689b`, `4586b1b`, `3a6e5e0`
+- PHPUnit: 82 Tests, 379 Assertions, 0 Fehler
+- JavaScript-Regressionslauf: bestanden
+- PHP-Syntaxcheck des erweiterten Integrationstests: bestanden unter PHP 7.4.33
+- Startseite: HTTP 200, deutscher Seitentitel, eine Canonical-URL, Open Graph und Twitter Card vorhanden
+- JSON-LD: genau ein parsbares `application/ld+json` mit `Organization`, `WebSite` und `WebPage`
+- Überschriftenstruktur: genau ein `h1` im gerenderten DOM
+- `/robots.txt`: HTTP 200, `text/plain; charset=UTF-8`, Produktions-Sitemap eingetragen
+- `/sitemap.xml`: HTTP 200, gültiges XML mit 62 URLs
+- Desktopprüfung: Hero, neuer Ablauf-Baustein, zwei CTAs und Übergang zu den Schulungsinhalten ohne Überlagerung
+- Mobilprüfung bei 390 × 844 px: dreistufige Karte einspaltig, kein horizontaler Überlauf, beide CTA-Schaltflächen 48 px hoch
+- Formular-Smoke-Test ohne Absenden: WEG und Mietverwaltung öffnen korrekt; Vor/Zurück sowie freiwilliger „Anderes“-Freitext geprüft
+- Browserkonsole: keine Warnungen oder Fehler
+
+Noch ausschließlich auf Produktion zu prüfen: Server-Diff und Backups, aktive Theme-/Plugin-Commits, Migrationen, Mail-Empfänger/Absender, rechtliche Freigabe des Datenschutztextes und ein ausdrücklich freigegebener Testlead.
