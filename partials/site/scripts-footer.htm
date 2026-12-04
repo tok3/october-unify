@@ -125,19 +125,4 @@ $(document).on('ready', function () {
         $('#signin').hide();
         $('#signup').hide();
     });
-    window.onscroll = function(ev) {
-    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) {
-               if( localStorage.getItem('newsletter') == null){
-              localStorage.setItem('newsletter', '1');
-              $('#newsletterModal').modal('show');
-          } else {
-              return;
-          }
-    }
-  
-};
 </script>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WXCS9R"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
