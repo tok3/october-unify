@@ -1,0 +1,63 @@
+name: 'Footer Menu'
+items:
+    -
+        title: Impressum
+        nesting: '0'
+        type: static-page
+        url: ''
+        code: ''
+        reference: impressum
+        cmsPage: ''
+        replace: '0'
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'
+    -
+        title: Datenschutz
+        nesting: '0'
+        type: static-page
+        url: ''
+        code: ''
+        reference: datenschutz
+        cmsPage: ''
+        replace: '0'
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'
+    -
+        title: Wiederufsbelehrung
+        nesting: '0'
+        type: static-page
+        url: ''
+        code: ''
+        reference: wiederufsbelehrung
+        cmsPage: ''
+        replace: '0'
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'
+    -
+        title: AGB
+        nesting: ''
+        type: url
+        url: 'https://www.admin.hausverw.de/uploads/AGB-Weiterbildung-camindu-2018.pdf'
+        code: ''
+        reference: ''
+        cmsPage: ''
+        replace: ''
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'
+    -
+        title: 'News List'
+        type: cms-page
+        code: ''
+        reference: news-list
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'

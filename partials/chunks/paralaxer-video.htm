@@ -25,13 +25,15 @@
                     </h3>
                 </div>
                 <div class="col-lg-6">
-                    <!-- Vimeo Example -->
+                    {% if chunk.youtube_embed_url !="" %}
+                    <!-- Video  -->
                     <div class="embed-responsive embed-responsive-16by9">
 
                         <iframe width="560" height="315" src="{{chunk.youtube_embed_url}}" frameborder="0"
                                 allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
-                    <!-- End Vimeo Example -->
+                    <!-- End video -->
+                    {% endif %}
                 </div>
             </div>
         </div>

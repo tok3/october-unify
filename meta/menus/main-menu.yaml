@@ -1,0 +1,65 @@
+name: 'Main Menu'
+items:
+    -
+        title: Home
+        nesting: '0'
+        type: static-page
+        url: ''
+        code: ''
+        reference: index
+        cmsPage: ''
+        replace: '0'
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'
+    -
+        title: Seminare
+        nesting: '0'
+        type: static-page
+        url: ''
+        code: ''
+        reference: nuestros-seminarios
+        cmsPage: ''
+        replace: '0'
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'
+    -
+        title: Weiterbildungspflicht
+        nesting: '0'
+        type: static-page
+        code: ''
+        reference: weiterbildungspflicht-wohnimmobilienverwalter
+        replace: '0'
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'
+    -
+        title: 'Zertifizierter Verwalter - IHK'
+        nesting: ''
+        type: url
+        url: /sachkundenachweis-info
+        code: ''
+        reference: ''
+        cmsPage: ''
+        replace: ''
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'
+    -
+        title: kontakt
+        nesting: ''
+        type: cms-page
+        url: ''
+        code: ''
+        reference: kontakt
+        cmsPage: ''
+        replace: ''
+        viewBag:
+            isHidden: '0'
+            cssClass: ''
+            isExternal: '0'

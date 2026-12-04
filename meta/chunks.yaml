@@ -1,5 +1,126 @@
 #fullscreen, bold, italic, underline, strikeThrough, subscript, superscript, fontFamily, fontSize, |, color, emoticons, inlineStyle, paragraphStyle, |, paragraphFormat, align, formatOL, formatUL, outdent, indent, quote, insertHR, -, insertLink, insertImage, insertVideo, insertAudio, insertFile, insertTable, undo, redo, clearFormatting, selectAll, html
 
+management-lead-hero:
+  name: Verwaltungsanfragen Hero
+  description: Einstieg für WEG- und Mietverwaltung
+  icon: icon-home
+  fields:
+    eyebrow:
+      label: Eyebrow
+      type: text
+      default: Deutschlandweites Verwalternetzwerk
+    headline:
+      label: Überschrift
+      type: text
+      default: Hausverwaltung gesucht? Wir finden die passende Lösung.
+    intro:
+      label: Einleitung
+      type: text
+      default: Für Wohnungseigentümergemeinschaften und Vermieter – mit erfahrenen Immobilienprofis, persönlicher Betreuung und digitaler Unterstützung.
+    weg_title:
+      label: WEG-Kartentitel
+      type: text
+      default: WEG-Verwaltung
+    weg_description:
+      label: WEG-Kartenbeschreibung
+      type: text
+      default: Eine zuverlässige Verwaltung für Ihre Eigentümergemeinschaft finden.
+    weg_cta:
+      label: WEG-CTA
+      type: text
+      default: Kostenlos Verwaltung anfragen
+    rental_title:
+      label: Miet-Kartentitel
+      type: text
+      default: Mietverwaltung
+    rental_description:
+      label: Miet-Kartenbeschreibung
+      type: text
+      default: Professionelle Betreuung für Ihre vermietete Immobilie anfragen.
+    rental_cta:
+      label: Miet-CTA
+      type: text
+      default: Kostenlos Verwaltung anfragen
+    trust_1:
+      label: Vertrauenselement 1
+      type: text
+      default: Unverbindliche Anfrage
+    trust_2:
+      label: Vertrauenselement 2
+      type: text
+      default: Bundesweites Netzwerk
+    trust_3:
+      label: Vertrauenselement 3
+      type: text
+      default: Persönliche Rückmeldung
+    bg_image:
+      label: Hintergrundbild
+      type: mediafinder
+      mode: image
+      default: '/häuser gebäude/apartment-architecture-balcony-259950.jpg'
+
+management-lead-explainer:
+  name: Verwaltungsanfrage – Ablauf
+  description: Erklärt Ablauf und Vorteile unter dem Anfrage-Hero
+  icon: icon-list-ol
+  fields:
+    headline:
+      label: Überschrift
+      type: text
+      default: So finden Sie die passende Hausverwaltung
+    intro:
+      label: Einleitung
+      type: textarea
+      size: small
+      default: Sie suchen eine neue Verwaltung für Ihre WEG oder Ihre vermietete Immobilie? Über hausverw.de stellen Sie Ihre Anfrage kostenlos und unverbindlich. Wir prüfen, welche Lösung aus unserem deutschlandweiten Netzwerk zu Ihrem Objekt passt, und melden uns persönlich bei Ihnen.
+    step_1_title:
+      label: Schritt 1 – Titel
+      type: text
+      default: Anfrage beschreiben
+    step_1_text:
+      label: Schritt 1 – Text
+      type: textarea
+      size: small
+      default: Beantworten Sie einige kurze Fragen zu Ihrer Immobilie und Ihrem Anliegen.
+    step_2_title:
+      label: Schritt 2 – Titel
+      type: text
+      default: Passende Lösung prüfen
+    step_2_text:
+      label: Schritt 2 – Text
+      type: textarea
+      size: small
+      default: Wir gleichen Ihre Angaben mit unserem Netzwerk und den verfügbaren Möglichkeiten ab.
+    step_3_title:
+      label: Schritt 3 – Titel
+      type: text
+      default: Rückmeldung erhalten
+    step_3_text:
+      label: Schritt 3 – Text
+      type: textarea
+      size: small
+      default: Wir melden uns persönlich und besprechen mit Ihnen die möglichen nächsten Schritte.
+    benefit_1:
+      label: Vorteil 1
+      type: text
+      default: WEG- und Mietverwaltung
+    benefit_2:
+      label: Vorteil 2
+      type: text
+      default: Deutschlandweites Verwalternetzwerk
+    benefit_3:
+      label: Vorteil 3
+      type: text
+      default: Persönliche Rückmeldung und digitale Unterstützung
+    weg_cta:
+      label: CTA WEG-Verwaltung
+      type: text
+      default: WEG-Verwaltung anfragen
+    rental_cta:
+      label: CTA Mietverwaltung
+      type: text
+      default: Mietverwaltung anfragen
+
 paralaxer:
   name: Paralax Banner + opt Video
   description: 'Paralax Banner mit optionalem Youtoube Video'
@@ -7,7 +128,7 @@ paralaxer:
   fields:
     chunk_description:
       type: section
-      label: Paralax Banner + opt Video
+      label: Paralax Banner + opt Youtube Video
       comment: Paralax Banner mit optionalem Youtoube Video
     text_1:
       label: 'Teasertext 1'
@@ -35,6 +156,50 @@ paralaxer:
       span: right
 
 #-------------------------
+paralaxer-2:
+  name: Paralax Banner + opt Local Video
+  description: 'Paralax Banner mit optionalem Lokalem Video'
+  icon: icon-leaf
+  fields:
+    chunk_description:
+      type: section
+      label: Paralax Banner + Video (HTML5 LOKAL)
+      comment: Paralax Banner mit optionalem Lokalem Video
+    text_1:
+      label: 'Teasertext 1'
+      type: textarea
+      toolbarButtons: bold|italic|underline|strikeThrough|subscript|superscript|undo|redo|clearFormatting|selectAll|html|fullscreen
+      size: small
+      span: left
+    text_2:
+      label: 'Teasertext 2'
+      type: textarea
+      toolbarButtons: bold|italic|underline|strikeThrough|subscript|superscript|undo|redo|clearFormatting|selectAll|html|fullscreen
+      size: small
+      span: right
+    bg_image:
+      label: Hintergrundbild
+      commentAbove: 'Paralax Hintergrund'
+      type: mediafinder
+      mode: image
+      span: left
+      imageWidth: 40%
+    poster_image:
+      label: 'Posterimage'
+      commentAbove: 'Video Poster/Startbild'
+      type: mediafinder
+      mode: image
+      span: left
+      imageWidth: 40%
+    video:
+      label: 'Video'
+      commentAbove: ''
+      type: mediafinder
+      mode: file
+      span: right
+
+
+#-------------------------
 
 
 paralax-section:
@@ -59,7 +224,8 @@ paralax-section:
       span: right
     text:
       label: 'Text'
-      type: textarea
+      type: richeditor
+      toolbarButtons: paragraphStyle|snippets|style|bold|italic|underline|strikeThrough|insertHR|undo|redo|clearFormatting|selectAll|html|fullscreen
       size: small
       span: full
     bg_image:
@@ -73,7 +239,7 @@ paralax-section:
       label: 'Schriftfarbe'
       comment: 'Vorsicht Augenkrebs! '
       type: colorpicker
-      availableColors: [ '#fffff','#fafafa', '#00a0df','#000000','#bbb','#999','#f0ad4e']
+      availableColors: [ '#fffff','#fafafa', '#00a0df','#000000','#bbb','#999','#f0ad4e' ]
       size: small
       span: left
     brightness:
@@ -122,7 +288,7 @@ list-check-section:
   fields:
     chunk_description:
       type: section
-      label:  Text - List Check
+      label: Text - List Check
       comment: 'section mit Liste unt Text'
     title:
       label: 'Überschrift'
@@ -189,15 +355,15 @@ list-check-section:
       label: 'Hintergrundfarbe'
       comment: ''
       type: colorpicker
-      availableColors: [ '#fffff','#fafafa', '#00a0df','#000000','#bbb','#999','#f0ad4e']
+      availableColors: [ '#fffff','#fafafa', '#00a0df','#000000','#bbb','#999','#f0ad4e' ]
       cssClass: 'col-sm-4'
       span: storm
     fbright:
       label: 'Schrift'
       type: radio
       options:
-        light:  'Hell'
-        dark:  'Dunkel'
+        light: 'Hell'
+        dark: 'Dunkel'
       default: dark
       cssClass: 'col-sm-5'
       span: storm
@@ -403,7 +569,7 @@ fullwidth_img:
       label: 'Hintergrundfarbe'
       commentAbove: ''
       type: colorpicker
-      availableColors: [ '#fffff','#fafafa', '#00a0df','#000000','#bbb','#999','#f0ad4e']
+      availableColors: [ '#fffff','#fafafa', '#00a0df','#000000','#bbb','#999','#f0ad4e' ]
       size: small
       span: left
     description_align:
@@ -476,6 +642,10 @@ cta-4-simple:
       label: 'Target URL'
       type: text
       span: right
+    cust_attr:
+      label: 'Custom Attributes'
+      type: text
+      span: right
     style:
       label: 'Style'
       type: dropdown
@@ -527,9 +697,9 @@ cta-2-centered:
       label: 'Style'
       type: radio
       options:
-        light:  '"BG Primary", Heller Hintergrund'
+        light: '"BG Primary", Heller Hintergrund'
         paralax: Paralax Image Hintergrund
-        dark:  '"BG Dark", Dunkler Hintergrund oder Paralax Image'
+        dark: '"BG Dark", Dunkler Hintergrund oder Paralax Image'
       default: light
       span: left
     bg_image:
@@ -538,7 +708,45 @@ cta-2-centered:
       type: mediafinder
       mode: image
       span: right
-
+    font_color:
+      label: 'Schriftfarbe'
+      comment: 'Vorsicht Augenkrebs! '
+      type: colorpicker
+      availableColors: [ '#fffff','#fafafa', '#00a0df','#000000','#bbb','#999','#f0ad4e' ]
+      size: small
+      span: left
+    btn_style:
+        label: 'Button Style'
+        type: dropdown
+        options:
+            u-btn-primary: Primary (blue)
+            u-btn-white: White
+        default: u-btn-primary
+        cssClass: 'col-sm-3'
+        span: storm
+    spaceTB:
+        label: 'Abstand Unten'
+        comment: ''
+        type: dropdown
+        options:
+            0: 0
+            10: 10
+            20: 20
+            30: 30
+            40: 40
+            50: 50
+            60: 60
+            70: 70
+            80: 80
+            90: 90
+            100: 100
+            110: 110
+            120: 120
+            130: 130
+            140: 140
+        default: 50
+        cssClass: 'col-sm-3'
+        span: storm
 
 #-------------------------
 
@@ -546,6 +754,7 @@ textcontent:
   name: 'Text'
   description: Text volle Breite oder Bild und Text
   icon: icon-paragraph
+  sitesearch: test
   fields:
     chunk_description:
       type: section
@@ -566,7 +775,7 @@ textcontent:
       type: radio
       span: left
       default: none
-      options: {none: [Kein Bild, 'Der Inhalt nimmt die gesamte Breite der Seite ein.'], left: ['Links ausrichten', 'Bild wird links neben Text angezeigt.'], right: ['Rechts ausrichten', 'Bild wird rechts neben Text angezeigt']}
+      options: { none: [ Kein Bild, 'Der Inhalt nimmt die gesamte Breite der Seite ein.' ], left: [ 'Links ausrichten', 'Bild wird links neben Text angezeigt.' ], right: [ 'Rechts ausrichten', 'Bild wird rechts neben Text angezeigt' ] }
     text_area_image:
       label: 'Bild'
       commentAbove: 'Wenn Sie ein Bild zu diesem Inhalt hinzufügen möchtest, füge es bitte hier hinzu.'
@@ -582,6 +791,8 @@ textcontent:
       label: 'Abstand oben'
       type: dropdown
       options:
+        g-mt--10: -10
+        g-mt-5: 5
         g-mt-10: 10
         g-mt-15: 15
         g-mt-20: 20
@@ -596,6 +807,8 @@ textcontent:
       label: 'Abstand unten'
       type: dropdown
       options:
+        g-mt--10: -10
+        g-mt-5: 5
         g-mb-10: 10
         g-mb-15: 15
         g-mb-20: 20
@@ -615,7 +828,7 @@ textcontent:
         col-lg-10: 10
         col-lg-9: 9
         col-lg-8: 8
-      default: 10
+      default: col-lg-10
       cssClass: 'col-sm-2'
       span: storm
 
@@ -684,7 +897,7 @@ text2col:
         col-lg-10: 10
         col-lg-9: 9
         col-lg-8: 8
-      default: 10
+      default: col-lg-10
       cssClass: 'col-sm-2'
       span: storm
 
@@ -695,56 +908,66 @@ latest-topics:
   description: Beliebig viele Items mit Text und Bild, einer Überschrift und Beschreibung (z.B. für Projekte, Themen usw)
   icon: icon-plus-square-o
   fields:
-    chunk_description:
-      type: section
-      label: Topics
-      comment: Beliebig viele Items mit Text und Bild, einer Überschrift und Beschreibung (z.B. für Projekte, Themen usw)
-    header_style:
-      label: Überschrift und Text Zentriert
-      type: checkbox
-      comment: aus = links ausgerichtet
-      default: true
-    text_on_image:
-      label: Text auf Bild
-      type: checkbox
-      comment: Bild ist dann Pflicht !
-      default: false
-    title:
-      label: 'Überschrift'
-      type: text
-      size: small
-      span: full
-    teaser:
-      label: 'Text'
-      type: textarea
-      size: small
-      span: full
-    items:
-      type: repeater
-      prompt: Eintrag hinzufügen
-      form:
-        fields:
-          heading:
-            label: Überschrift
-            type: text
-          description:
-            label: 'Text'
-            type: textarea
-            size: small
-          image:
-            label: 'Bild'
-            commentAbove: 'Optional'
-            type: mediafinder
-            mode: image
-            span: left
-            imageWidth: 420
-          action_btn_txt:
-            label: 'Action Button Text'
-            commentAbove: 'Optional, wenn nicht gesetzt kein Button'
-            type: text
-            span: left
-          action_btn_target:
-            label: 'Action Button Target URL'
-            commentAbove: 'Optional'
-            type: text
-            span: right
+      chunk_description:
+        type: section
+        label: Topics
+        comment: Beliebig viele Items mit Text und Bild, einer Überschrift und Beschreibung (z.B. für Projekte, Themen usw)
+      header_style:
+        label: Überschrift und Text Zentriert
+        type: checkbox
+        comment: aus = links ausgerichtet
+        default: true
+      text_on_image:
+        label: Text auf Bild
+        type: checkbox
+        comment: Bild ist dann Pflicht !
+        default: false
+      title:
+        label: 'Überschrift'
+        type: text
+        size: small
+        span: full
+      teaser:
+        label: 'Text'
+        type: textarea
+        size: small
+        span: full
+      items:
+        type: repeater
+        prompt: Eintrag hinzufügen
+        form:
+          fields:
+              heading:
+                label: Überschrift
+                type: text
+              description:
+                label: 'Text'
+                type: textarea
+                size: small
+              image:
+                label: 'Bild'
+                commentAbove: 'Optional'
+                type: mediafinder
+                mode: image
+                span: left
+                imageWidth: 420
+              action_btn_txt:
+                label: 'Action Button Text'
+                commentAbove: 'Optional, wenn nicht gesetzt kein Button'
+                type: text
+                span: left
+              action_btn_target:
+                label: 'Action Button Target URL'
+                commentAbove: 'Optional'
+                type: text
+                span: right
+              action_btn_2_txt:
+                label: '2. Action Button Text'
+                commentAbove: 'Optional, wenn nicht gesetzt kein zweiter Button'
+                type: text
+                span: left
+              action_btn_2_target:
+                label: '2. Action Button Target URL'
+                commentAbove: 'Optional'
+                type: text
+                span: right

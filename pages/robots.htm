@@ -1,0 +1,17 @@
+title = "Robots"
+url = "/robots.txt"
+layout = ""
+is_hidden = 0
+==
+function onStart()
+{
+    return Response::make(
+        "User-agent: *\nAllow: /\nSitemap: https://www.hausverw.de/sitemap.xml\n",
+        200,
+        ['Content-Type' => 'text/plain; charset=UTF-8']
+    );
+}
+==
+User-agent: *
+Allow: /
+Sitemap: https://www.hausverw.de/sitemap.xml

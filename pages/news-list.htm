@@ -1,0 +1,16 @@
+title = "News List"
+url = "/journal"
+layout = "News"
+description = "Landingpage für alle News-Artikel"
+is_hidden = 0
+
+[newsPosts]
+pageNumber = "{{ :page }}"
+postsPerPage = 10
+noPostsMessage = "No posts found"
+sortOrder = "published_at desc"
+postFeatured = 0
+postPage = "journal"
+categoryPage = "Wartungsarbeiten"
+==
+{% component 'newsPosts' %}

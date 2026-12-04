@@ -1,0 +1,13 @@
+title = "Topic"
+url = "/topic/:slug"
+layout = "Forum"
+is_hidden = 0
+
+[forumTopic]
+slug = "{{ :slug }}"
+postsPerPage = 20
+memberPage = "member"
+channelPage = "channel"
+channelList = "login"
+==
+{% component 'forumTopic' %}

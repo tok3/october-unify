@@ -1,0 +1,12 @@
+title = "Member"
+url = "/member/:slug"
+layout = "Forum"
+is_hidden = 0
+
+[forumMember]
+slug = "{{ :slug }}"
+viewMode = "view"
+channelPage = "channel"
+topicPage = "topic"
+==
+{% component 'forumMember' %}

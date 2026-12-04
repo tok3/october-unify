@@ -1,0 +1,284 @@
+title = "Login"
+url = "/login"
+layout = "News"
+is_hidden = 0
+
+[account]
+redirect = "forum"
+paramCode = "{{ activate }}"
+forceSecure = 0
+requirePassword = 0
+
+[session]
+security = "all"
+
+[forumMember]
+slug = "{{ :slug }}"
+
+[resetPassword]
+paramCode = "code"
+==
+<?php
+function onStart()
+{
+/*
+if(\Auth::getUser() && \Auth::getUser()->is_activated)
+{
+return redirect('/integrations');
+}
+*/
+}
+?>
+==
+{% if not user %}
+
+<div class="g-pos-rel">
+    <div class="row">
+        <div class="col-md-6">
+            <!-- Heading -->
+            <div class="g-mb-40">
+                <h2 class="h1 mb-3">Anmelden und Registrieren</h2>
+                <p>Mit der Anmeldung haben Sie zugang zu unserem Geschlossenem Forum. Tauschen Sie sich mit Mitgliedern aus, stellen Sie fragen zu unseren Online Seminaren und vieles mehr<a href="#"> Richtlinien</a>.</p>
+            </div>
+            <!-- End Heading -->
+        </div>
+    </div>
+
+
+
+    <div class="row justify-content-between">
+
+        <div class="col-md-6 col-lg-5 order-md-2 g-pos-abs--md g-top-0 g-right-0">
+            <!-- Contact Form -->
+            {% flash %}
+            <div class="alert alert-{{ type == 'error' ? 'danger' : type }}">{{ message }}</div>
+
+            {% endflash %}
+            <!-- Signin -->
+            <div id="signin">
+                <form data-request="onSignin" novalidate>
+                    <div class="u-shadow-v35 g-bg-white rounded g-px-40 g-py-50">
+
+
+                        <div class="g-mb-20">
+                            <label for="userSigninLogin" class="g-color-text-light-v1 g-font-weight-500">{{ loginAttributeLabel }}</label>
+                            <div class="input-group">
+                          <span class="input-group-prepend g-width-50 g-brd-secondary-light-v2 g-bg-secondary g-rounded-right-0">
+                            <div class="input-group-text justify-content-center w-100 g-bg-secondary g-brd-secondary-light-v2">
+                              <i class="icon-education-166 u-line-icon-pro"></i>
+                            </div>
+                          </span>
+                                <input name="login" id="userSigninLogin" class="form-control g-brd-secondary-light-v2 g-bg-secondary g-bg-secondary-dark-v1--focus g-rounded-left-0 g-px-20 g-py-12"
+                                       type="email"
+                                       placeholder="{{ loginAttributeLabel|lower }}">
+                            </div>
+                        </div>
+
+                        <div class="g-mb-20">
+                            <label for="userSigninPassword" class="g-color-text-light-v1 g-font-weight-500">Passwort</label>
+                            <div class="input-group">
+                          <span class="input-group-prepend g-width-50 g-brd-secondary-light-v2 g-bg-secondary g-rounded-right-0">
+                            <div class="input-group-text justify-content-center w-100 g-bg-secondary g-brd-secondary-light-v2">
+                              <i class="icon-finance-135 u-line-icon-pro"></i>
+                            </div>
+                          </span>
+                                <input name="password" id="userSigninPassword"
+                                       class="form-control g-brd-secondary-light-v2 g-bg-secondary g-bg-secondary-dark-v1--focus g-rounded-left-0 g-px-20 g-py-12" type="password"
+                                       placeholder="*********">
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="g-color-text-light-v1 g-font-size-default" id="_forgot-password-link" href="{{url('/password-reset')}}">Passwort vergessen?</a>
+                            <button type="submit" class="btn u-shadow-v33 g-color-white g-bg-primary g-bg-main--hover g-font-size-default rounded g-px-25 g-py-7">Anmelden</button>
+                        </div>
+                    </div>
+
+                    <div class="text-center g-pt-30">
+                        <p class="g-color-text-light-v1 g-font-size-default mb-0">Sie haben noch kein Benutzerkonto? <a class="g-font-size-default" id="signup-link" href="#!">Benutzerkonto erstellen!</a></p>
+                    </div>
+
+                </form>
+            </div>
+            <!-- End Signin -->
+
+            <!-- Signup -->
+            <div id="signup" style="display: none;">
+                {% if canRegister %}
+                <h3>Register</h3>
+                <form data-request-flash data-request="onRegister">
+                    <div class="u-shadow-v35 g-bg-white rounded g-px-40 g-py-50">
+                        <div class="g-mb-20">
+                            <label class="g-color-text-light-v1 g-font-weight-500">Vollständiger Name</label>
+                            <div class="input-group">
+                          <span class="input-group-prepend g-width-50 g-brd-secondary-light-v2 g-bg-secondary g-rounded-right-0">
+                            <div class="input-group-text justify-content-center w-100 g-bg-secondary g-brd-secondary-light-v2">
+                              <i class="icon-education-129 u-line-icon-pro"></i>
+                            </div>
+                          </span>
+                                <input id="registerName" placeholder="Ihr vollständiger Name" name="name" type="text"
+                                       class="form-control g-brd-secondary-light-v2 g-bg-secondary g-bg-secondary-dark-v1--focus g-rounded-left-0 g-px-20 g-py-12" type="email">
+                            </div>
+                        </div>
+
+
+                        <div class="g-mb-20">
+                            <label class="g-color-text-light-v1 g-font-weight-500" for="registerEmail">Email</label>
+                            <div class="input-group">
+                          <span class="input-group-prepend g-width-50 g-brd-secondary-light-v2 g-bg-secondary g-rounded-right-0">
+                            <div class="input-group-text justify-content-center w-100 g-bg-secondary g-brd-secondary-light-v2">
+                              <i class="icon-education-166 u-line-icon-pro"></i>
+                            </div>
+                          </span>
+                                <input id="registerName" class="form-control g-brd-secondary-light-v2 g-bg-secondary g-bg-secondary-dark-v1--focus g-rounded-left-0 g-px-20 g-py-12" value="" name="email" type="email" class="form-control" id="registerEmail" placeholder="Ihre Email"/>
+                            </div>
+                        </div>
+
+
+                        {% if loginAttribute == "username" %}
+                        <div class="g-mb-20">
+                            <label for="registerUsername" class="g-color-text-light-v1 g-font-weight-500">Benutzername</label>
+                            <div class="input-group">
+                          <span class="input-group-prepend g-width-50 g-brd-secondary-light-v2 g-bg-secondary g-rounded-right-0">
+                            <div class="input-group-text justify-content-center w-100 g-bg-secondary g-brd-secondary-light-v2">
+                              <i class="icon-education-073 u-line-icon-pro"></i>
+                            </div>
+                          </span>
+                                <input name="username" id="registerUsername" class="form-control g-brd-secondary-light-v2 g-bg-secondary g-bg-secondary-dark-v1--focus g-rounded-left-0 g-px-20 g-py-12"
+                                       type="text"
+                                       placeholder="*********">
+                            </div>
+                        </div>
+                        {% endif %}
+
+
+                        <div class="g-mb-20">
+                            <label for="registerPassword" class="g-color-text-light-v1 g-font-weight-500">Passwort</label>
+                            <div class="input-group">
+                          <span class="input-group-prepend g-width-50 g-brd-secondary-light-v2 g-bg-secondary g-rounded-right-0">
+                            <div class="input-group-text justify-content-center w-100 g-bg-secondary g-brd-secondary-light-v2">
+                              <i class="icon-finance-135 u-line-icon-pro"></i>
+                            </div>
+                          </span>
+                                <input name="password" id="registerPassword" class="form-control g-brd-secondary-light-v2 g-bg-secondary g-bg-secondary-dark-v1--focus g-rounded-left-0 g-px-20 g-py-12"
+                                       value="" type="password"
+                                       placeholder="*********">
+                            </div>
+                        </div>
+
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="g-color-text-light-v1 g-font-size-default" id="forgot-password-link" href="#!">Passwort vergessen?</a>
+                            <button type="submit" class="btn u-shadow-v33 g-color-white g-bg-primary g-bg-main--hover g-font-size-default rounded g-px-25 g-py-7">Registrieren</button>
+                        </div>
+                    </div>
+
+                </form>
+                {% else %}
+                <!-- Registration is disabled. -->
+                {% endif %}
+
+            </div>
+            <!-- End Signup -->
+
+            <!-- Forgot Password -->
+            <div id="forgot-password" style="display: none;">
+                <div class="u-shadow-v35 g-bg-white rounded g-px-40 g-py-50">
+
+                    <div class="g-mb-20">
+                        <label class="g-color-text-light-v1 g-font-weight-500">Ihre Email</label>
+                        <div class="input-group">
+                          <span class="input-group-prepend g-width-50 g-brd-secondary-light-v2 g-bg-secondary g-rounded-right-0">
+                            <div class="input-group-text justify-content-center w-100 g-bg-secondary g-brd-secondary-light-v2">
+                              <i class="icon-education-166 u-line-icon-pro"></i>
+                            </div>
+                          </span>
+
+                            <input class="form-control g-brd-secondary-light-v2 g-bg-secondary g-bg-secondary-dark-v1--focus g-rounded-left-0 g-px-20 g-py-12" type="email"
+                                   placeholder="john@gmail.com">
+                        </div>
+                    </div>
+
+                    <div class="d-flex">
+                        <button type="submit" class="btn u-shadow-v33 g-color-white g-bg-primary g-bg-main--hover g-font-size-default rounded g-px-25 g-py-7 ml-auto">Passwort wiederherstellen</button>
+                    </div>
+                </div>
+
+                <div class="text-center g-pt-30">
+                    <p class="g-color-text-light-v1 g-font-size-default mb-0">Passwort merken? <a class="g-font-size-default" id="go-back-link" href="#!">Anmeldung</a></p>
+                </div>
+            </div>
+            <!-- End Forgot Password -->
+            <!-- End Contact Form -->
+
+            <hr class="g-hidden-md-up g-my-60">
+        </div>
+
+        <div class="col-md-6 order-md-1">
+            <div class="g-max-width-400">
+                <!-- Media -->
+                <div class="media align-items-center g-mb-30">
+                    <div class="d-flex mr-4">
+                      <span class="u-icon-v1 u-icon-size--lg u-shadow-v32 g-color-primary g-bg-secondary rounded-circle">
+                       <i class="fa fa-eye"></i>
+                      </span>
+                    </div>
+                    <div class="media-body">
+                        <p class="mb-0">Informationen zu allen unseren Online-Seminaren. Tauschen Sie sich mit anderen Immobilienverwaltern im Forum aus. </p>
+                    </div>
+                </div>
+                <!-- End Media -->
+
+                <!-- Media -->
+                <div class="media align-items-center g-mb-30">
+                    <div class="d-flex mr-4">
+                      <span class="u-icon-v1 u-icon-size--lg u-shadow-v32 g-color-primary g-bg-secondary rounded-circle">
+                       <i class="fa fa-bug"></i>
+                      </span>
+                    </div>
+                    <div class="media-body">
+                        <p class="mb-0">Erweitern Sie Ihr Wissen und Ihre Expertise in direktem Kontakt zu kompetenten Personen ihrer Berufsgruppe.</p>
+                    </div>
+                </div>
+                <!-- End Media -->
+
+                <!-- Media -->
+
+
+
+
+                <div class="media align-items-center g-mb-60">
+
+                    <div class="d-flex mr-4">
+                      <span class="u-icon-v1 u-icon-size--lg u-shadow-v32 g-color-primary g-bg-secondary rounded-circle">
+                        <i class="fa fa-shield"></i>
+                      </span>
+                    </div>
+                    <div class="media-body">
+                        <p class="mb-0">Teilen, erstellen und Diskutieren Sie berufsrelevante Themen </p>
+                    </div>
+
+                </div>
+                <!-- End Media -->
+            </div>
+        </div>
+
+        {% else %}
+
+        {% if not user.is_activated %}
+
+        <h3>Die Email-Adresse wurde noch nicht verifiziert.</h3>
+        <p>
+            Sie sollten Ihr Konto verifizieren, andernfalls wird es gelöscht. Überprüfen Sie bitte Ihren Posteingang und klicken Sie auf den entsprechenden Link in der Verifizierungsmail.
+            <a href="javascript:;" data-request="onSendActivationEmail">Hier klicken um die Verifizierungsmail ernaut zu erhalten</a>.
+        </p>
+    </div>
+</div>
+{% endif %}
+<?PHP
+ /*\Session::forget('error_message');*/
+?>
+<meta http-equiv="refresh" content="0; URL={{url('/profil/'~user.forum_member.slug)}}">
+
+
+{% endif %}

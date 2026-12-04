@@ -1,3 +1,5 @@
+[viewBag]
+==
 <section class="g-py-30">
     <div class="container">
 
@@ -24,25 +26,37 @@
 
             <div class="col-lg-4 g-mb-30">
                 <!-- Article -->
-                <article class="u-shadow-v21 g-bg-white rounded">
+                <article class="flex-article-container u-shadow-v21 g-bg-white rounded">
                     {% if item.image !="" %}
                     <img class="img-fluid w-100 u-block-hover__main--zoom-v1" src="{{ item.image|media}}" alt="{{item.heading|nl2br}}">
                     {% endif %}
-                    <div class="g-pa-30">
+                    <div class="g-pa-30 content-area">
                         <h3 class="g-font-weight-300 g-mb-15">
-                            <a class="u-link-v5 g-color-main g-color-primary--hover" href="#">{{item.heading|nl2br}}</a>
+                            <a class="u-link-v5 g-color-main g-color-primary--hover" href="{{item.action_btn_target}}">{{item.heading|nl2br}}</a>
                         </h3>
-                        <p>{{item.description|nl2br}}</p>
+                        {{item.description|raw}}
                     </div>
-                    {% if item.action_btn_txt !="" %}
+                    {% if item.action_btn_txt !="" or item.action_btn_2_txt !="" %}
 
-                    <div class="media_ g-font-size-12 g-brd-top g-brd-gray-light-v4 g-pa-15-30">
-                        <div class="align-self-center">
-                            <a href="{{item.action_btn_target}}" class="btn btn-md btn-block u-btn-outline-darkgray g-mb-10">{{item.action_btn_txt|nl2br}}</a>
-                        </div>
-                        <!--              <button type="button" class="btn btn-primary btn-lg btn-block g-mr-10 g-mb-15">Block level button</button>-->
+                    <div class="media_ g-font-size-12 g-brd-top g-brd-gray-light-v4 g-pa-15-30 button-area">
+
+                        {% if item.action_btn_2_txt !="" and item.action_btn_2_target !="" %}
+                        <a href="{{ item.action_btn_2_target }}"
+                           class="btn btn-md btn-block u-btn-primary g-mb-10">
+                            {{ item.action_btn_2_txt|nl2br }}
+                        </a>
+                        {% endif %}
+
+                        {% if item.action_btn_txt !="" and item.action_btn_target !="" %}
+                        <a href="{{ item.action_btn_target }}"
+                           class="btn btn-md btn-block u-btn-outline-darkgray">
+                            {{ item.action_btn_txt|nl2br }}
+                        </a>
+                        {% endif %}
+
                     </div>
-                    {%endif%}
+
+                    {% endif %}
                 </article>
                 <!-- End Article -->
             </div>
@@ -82,19 +96,36 @@
                     {% endif %}
                     <header class="u-bg-overlay__inner g-pos-abs g-top-30 g-right-30 g-left-30 g-color-white">
                         <h3 class="h4">
-                            <a class="g-color-white" href="#">{{item.heading|nl2br}}</a>
-                        </h3>
-                        <p>{{item.description|nl2br}}</p>
-                    </header>
-                    {% if item.action_btn_txt !="" %}
+                            {% if item.action_btn_target !="" %}
+                            <a class="g-color-white" href="{{item.action_btn_target}}">{{item.heading|nl2br}}</a>
+                            {%else%}
+                            <span class="g-color-white">{{item.heading|nl2br}}</span>
 
-                    <div class=" g-font-size-12 g-brd-top g-brd-gray-light-v4 g-pa-15-30">
-                        <div class="align-self-center">
-                            <a href="{{item.action_btn_target}}" class="btn btn-md btn-block u-btn-outline-darkgray g-mb-10">{{item.action_btn_txt|nl2br}}</a>
-                        </div>
-                        <!--              <button type="button" class="btn btn-primary btn-lg btn-block g-mr-10 g-mb-15">Block level button</button>-->
+                            {%endif%}
+                        </h3>
+                        <p>{{item.description|raw}}</p>
+                    </header>
+                    {% if item.action_btn_txt !="" or item.action_btn_2_txt !="" %}
+
+                    <div class="media_ g-font-size-12 g-brd-top g-brd-gray-light-v4 g-pa-15-30 button-area">
+
+                        {% if item.action_btn_2_txt !="" and item.action_btn_2_target !="" %}
+                        <a href="{{ item.action_btn_2_target }}"
+                           class="btn btn-md btn-block u-btn-primary g-mb-10">
+                            {{ item.action_btn_2_txt|nl2br }}
+                        </a>
+                        {% endif %}
+
+                        {% if item.action_btn_txt !="" and item.action_btn_target !="" %}
+                        <a href="{{ item.action_btn_target }}"
+                           class="btn btn-md btn-block u-btn-outline-darkgray">
+                            {{ item.action_btn_txt|nl2br }}
+                        </a>
+                        {% endif %}
+
                     </div>
-                    {%endif%}
+
+                    {% endif %}
 
                 </article>
             </div>
@@ -104,4 +135,3 @@
         {%endif%}
     </div>
 </section>
-

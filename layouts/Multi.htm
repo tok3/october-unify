@@ -6,18 +6,45 @@ description = "Multirow"
 useContent = 0
 default = 1
 
+[managementLeadFunnel]
+
 [cookieConsent]
 message = "This website uses cookies to ensure you get the best experience on our website."
 dismiss = "Got it!"
 learnMore = "More info"
 link = "http://www.yourwebpage.com/cookies"
 theme = "light-bottom"
+
+[session]
+security = "all"
+
 ==
+
 {% partial 'site/head_default' %}
 
+<style>
+    .flex-article-container {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .content-area {
+        flex: 1;
+    }
+
+    .button-area {
+        flex-shrink: 0;
+        flex-grow: 0;
+    }
+
+    .ct1 span,
+    .ct2 span {
+        line-height: 1.6em;
+    }
+</style>
 
 <body>
-<main>
 
 {#
     {_variable name="sections" type="repeater" prompt="Add another section" tab="Sections" placement="secondary" groups="themes/unify/meta/repeater_fields.yaml"}{/variable}
@@ -25,15 +52,26 @@ theme = "light-bottom"
     {variable name="chunks" type="repeater" prompt="Add Content Chunk" tab="Content Chunks" placement="secondary" groups="themes/unify/meta/chunks.yaml"}{/variable}
 
     <!-- Header -->
-    {% partial 'site/header_default' %}
-    <!-- End Header -->
 
+
+{% partial 'site/header_default' %}
+{% component 'managementLeadFunnel' %}
+    <!-- End Header -->
 
     {% for chunk in chunks %}
           {% filter parseSnippets %}   {# Plugin Richeditor Snippets#}
+        {% if chunk._group == "management-lead-hero" %}
+            {% partial 'chunks/management-lead-hero' chunk=chunk %}
+        {% endif %}
+        {% if chunk._group == "management-lead-explainer" %}
+            {% partial 'chunks/management-lead-explainer' chunk=chunk %}
+        {% endif %}
         {# Paralax #}
         {% if chunk._group == "paralaxer" %}
             {% partial 'chunks/paralaxer-video' chunk=chunk %}
+        {% endif %}
+        {% if chunk._group == "paralaxer-2" %}
+            {% partial 'chunks/paralaxer-video-local' chunk=chunk %}
         {% endif %}
         {% if chunk._group == "paralax-section" %}
             {% partial 'chunks/paralax-section' chunk=chunk %}
@@ -136,6 +174,7 @@ theme = "light-bottom"
 <div class="u-outer-spaces-helper"></div>
 
 {% partial 'site/scripts-footer' %}
+{% partial 'site/register-newsletter-modal' %}
 
 
 </body>

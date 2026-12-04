@@ -1,20 +1,19 @@
+[viewBag]
+
 [staticMenu footerMenu]
 code = "footer-menu"
 
 [staticPage]
 useContent = 1
 default = 0
-
-[viewBag]
 ==
+<?php
 function onStart()
 {
 $this['currentYear'] = date('Y',time());
 }
+?>
 ==
-
-
-
 <div class="shortcode-html">
     <!-- Footer -->
     <footer class="g-bg-darkgray-radialgradient-circle g-color-white-opacity-0_8 g-bg-img-hero g-pt-60">
@@ -55,7 +54,7 @@ $this['currentYear'] = date('Y',time());
         <!-- Copyright Footer -->
         <div class="g-bg-black-opacity-0_1 g-color-white-opacity-0_8 text-center g-py-20">
             <div class="container">
-                <small class="g-font-size-default g-mr-10 g-mb-10 g-mb-0--md">&copy; {{currentYear}} Camindu UG. Alle Rechte vorbehalten.
+                <small class="g-font-size-default g-mr-10 g-mb-10 g-mb-0--md">&copy; {{currentYear}} Camindu GmbH. Alle Rechte vorbehalten.
                 </small>
             </div>
         </div>
@@ -63,4 +62,6 @@ $this['currentYear'] = date('Y',time());
     </footer>
     <!-- End Footer -->
 </div>
-
+<link rel="stylesheet" href="https://aktion-barrierefrei.de/service/fixstern.css?t=1733305345">
+<script src="https://aktion-barrierefrei.de/service/01M1XR597V5D9DT89FNWFGYM7Z/fixstern.js?t=1733305345&pos=tr&valX=7px&valY=157px"></script>
+<script src="https://aktion-barrierefrei.de/service/01M1XR597V5D9DT89FNWFGYM7Z/altstar.js"></script>

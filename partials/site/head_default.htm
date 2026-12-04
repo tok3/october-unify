@@ -2,22 +2,85 @@
 ==
 function onStart()
 {
-$this['bhash'] = time();
+    $this['bhash'] = time();
+
+    $origin = rtrim(URL::to('/'), '/');
+    $isHomepage = trim(Request::path(), '/') === '';
+    $canonical = $isHomepage ? $origin . '/' : Request::url();
+
+    $this['seoCanonical'] = $canonical;
+    $this['seoSocialImage'] = $isHomepage
+        ? $origin . '/storage/app/media/pexels-oesch-jonathan-145487298-10420335.jpg'
+        : $origin . '/themes/unify/assets/img/favicons/android-chrome-192x192.png?v=vMMxr5QWlk';
+    $this['seoStructuredData'] = $isHomepage ? json_encode([
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Organization',
+                '@id' => $origin . '/#organization',
+                'name' => 'camindu GmbH',
+                'url' => $origin . '/',
+                'logo' => $origin . '/themes/unify/assets/img/favicons/android-chrome-192x192.png?v=vMMxr5QWlk',
+                'email' => 'info@hausverw.de',
+                'telephone' => '+49 6021 1307122',
+                'address' => [
+                    '@type' => 'PostalAddress',
+                    'streetAddress' => 'Behringstr. 13',
+                    'postalCode' => '63814',
+                    'addressLocality' => 'Mainaschaff',
+                    'addressCountry' => 'DE',
+                ],
+            ],
+            [
+                '@type' => 'WebSite',
+                '@id' => $origin . '/#website',
+                'url' => $origin . '/',
+                'name' => 'hausverw.de',
+                'alternateName' => 'HAUSVERW.DE',
+                'publisher' => ['@id' => $origin . '/#organization'],
+            ],
+            [
+                '@type' => 'WebPage',
+                '@id' => $canonical . '#webpage',
+                'url' => $canonical,
+                'name' => 'Hausverwaltung finden & Fortbildung für Verwalter | hausverw.de',
+                'isPartOf' => ['@id' => $origin . '/#website'],
+                'about' => ['@id' => $origin . '/#organization'],
+            ],
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) : null;
 }
 ==
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 
-    <title>{{ this.page.title }}</title>
+    {% set seoTitle = this.page.meta_title ?: this.page.title %}
+    {% set seoDescription = this.page.meta_description ?: '' %}
+    <title>{{ seoTitle|e }}</title>
     <!-- Meta -->
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{{ this.page.meta_description }}">
-    <meta name="keywords" content="{{ description }}">
-    <meta name="author" content="">
+    <meta name="description" content="{{ seoDescription|e('html_attr') }}">
+    <link rel="canonical" href="{{ seoCanonical|e('html_attr') }}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:site_name" content="hausverw.de">
+    <meta property="og:title" content="{{ seoTitle|e('html_attr') }}">
+    <meta property="og:description" content="{{ seoDescription|e('html_attr') }}">
+    <meta property="og:url" content="{{ seoCanonical|e('html_attr') }}">
+    <meta property="og:image" content="{{ seoSocialImage|e('html_attr') }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ seoTitle|e('html_attr') }}">
+    <meta name="twitter:description" content="{{ seoDescription|e('html_attr') }}">
+    <meta name="twitter:image" content="{{ seoSocialImage|e('html_attr') }}">
+    {% if seoStructuredData %}
+    <script type="application/ld+json">{{ seoStructuredData|raw }}</script>
+    {% endif %}
     <meta http-equiv="Cache-control" content="no-cache">
+    <meta name="google-site-verification" content="-4QlykXxdxQHL-BCfMLSooV30A7aoNCl9c9xwuITBqU">
+    <meta name="msvalidate.01" content="75F1A0336CC5A08AAD490B571E15F456">
 
     <!-- Favicon -->
 
@@ -50,6 +113,7 @@ $this['bhash'] = time();
     <!-- CSS Global Compulsory -->
     <link rel="stylesheet" href="{{'assets/vendor/bootstrap/bootstrap.min.css'|theme }}">
     <!-- CSS Global Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="stylesheet" href="{{'assets/vendor/icon-awesome/css/font-awesome.min.css'|theme }}">
     <link rel="stylesheet" href="{{'assets/vendor/icon-line/css/simple-line-icons.css'|theme }}">
     <link rel="stylesheet" href="{{'assets/vendor/icon-etlinefont/style.css'|theme }}">
@@ -72,3 +136,48 @@ $this['bhash'] = time();
 
     <!-- CSS Customization -->
     <link rel="stylesheet" href="{{'assets/css/custom.css'|theme }}">
+
+    <!-- Matomo -->
+    <script>
+        var _paq = window._paq = window._paq || [];
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        (function() {
+            var u = "//tracking.hausverw.de/";
+            _paq.push(['setTrackerUrl', u + 'matomo.php']);
+            _paq.push(['setSiteId', '1']);
+            var d = document;
+            var g = d.createElement('script');
+            var s = d.getElementsByTagName('script')[0];
+            g.async = true;
+            g.src = u + 'matomo.js';
+            s.parentNode.insertBefore(g, s);
+        })();
+    </script>
+    <!-- End Matomo -->
+
+    <!-- Google Tag Manager -->
+    <script>
+        (function(w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+            var f = d.getElementsByTagName(s)[0];
+            var j = d.createElement(s);
+            var dl = l !== 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-WXCS9R');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EZW5W60BED"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-EZW5W60BED');
+    </script>
+
+    {% styles %}

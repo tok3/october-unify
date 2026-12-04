@@ -1,0 +1,12 @@
+title = "Profil"
+url = "/profil/:slug"
+layout = "Forum"
+is_hidden = 0
+
+[forumMember]
+slug = "{{ :slug }}"
+viewMode = "edit"
+channelPage = "channel"
+topicPage = "topic"
+==
+{% component 'forumMember' %}
